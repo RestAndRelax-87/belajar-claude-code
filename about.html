@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Meta viewport agar tampilan bagus di HP maupun komputer -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Saya</title>
+
+  <style>
+    /* Reset dasar agar tampilan konsisten di semua browser */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Tampilan halaman secara keseluruhan */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #333333;
+      padding: 40px 20px;
+    }
+
+    /* Kontainer utama agar konten tidak terlalu lebar */
+    .kontainer {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Tombol kembali ke halaman utama */
+    .tombol-kembali {
+      display: inline-block;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #4a90e2;
+      border: 2px solid #4a90e2;
+      border-radius: 20px;
+      text-decoration: none;
+    }
+
+    .tombol-kembali:hover {
+      background-color: #4a90e2;
+      color: #ffffff;
+    }
+
+    /* Kartu header — berisi foto dan nama */
+    .kartu-header {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden; /* Agar banner tidak keluar kartu */
+      margin-bottom: 20px;
+    }
+
+    /* Banner warna di bagian atas */
+    .banner-atas {
+      background-color: #4a90e2;
+      height: 100px;
+    }
+
+    /* Area nama dan foto */
+    .area-nama {
+      padding: 0 28px 28px 28px;
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    /* Foto profil bulat */
+    .foto-profil {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%; /* Membuat gambar jadi bulat */
+      border: 4px solid #ffffff;
+      object-fit: cover;
+      margin-top: -45px; /* Naik ke atas menutupi banner */
+      flex-shrink: 0;
+      background-color: #4a90e2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    /* Nama dan jabatan di sebelah kanan foto */
+    .info-nama {
+      padding-top: 12px;
+    }
+
+    .nama-lengkap {
+      font-size: 22px;
+      font-weight: bold;
+      color: #222222;
+    }
+
+    .jabatan {
+      font-size: 14px;
+      color: #4a90e2;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    /* Kartu untuk setiap bagian konten */
+    .kartu-bagian {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+
+    /* Judul setiap bagian */
+    .judul-bagian {
+      font-size: 16px;
+      font-weight: bold;
+      color: #4a90e2;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f4f8; /* Garis tipis di bawah judul */
+    }
+
+    /* Paragraf teks biasa */
+    .teks-bio {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #555555;
+    }
+
+    /* Daftar hobi / skill */
+    .daftar-item {
+      list-style: none; /* Hapus bullet bawaan browser */
+      display: flex;
+      flex-wrap: wrap; /* Pindah baris otomatis kalau penuh */
+      gap: 10px;
+    }
+
+    /* Setiap item dalam daftar */
+    .daftar-item li {
+      background-color: #f0f4f8;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      color: #333333;
+    }
+
+    /* Daftar perjalanan belajar */
+    .daftar-perjalanan {
+      list-style: none;
+    }
+
+    /* Setiap baris perjalanan */
+    .daftar-perjalanan li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f4f8; /* Garis pemisah tipis */
+      font-size: 15px;
+      color: #555555;
+    }
+
+    /* Hilangkan garis di baris terakhir */
+    .daftar-perjalanan li:last-child {
+      border-bottom: none;
+    }
+
+    /* Ikon/angka di sebelah kiri perjalanan */
+    .ikon-perjalanan {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #4a90e2;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0; /* Agar ikon tidak mengecil */
+    }
+
+    /* Teks di sebelah kanan ikon */
+    .teks-perjalanan strong {
+      display: block;
+      color: #333333;
+      margin-bottom: 2px;
+    }
+
+    /* Area kontak */
+    .area-kontak {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Setiap baris kontak */
+    .baris-kontak {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: #555555;
+    }
+
+    /* Label kontak (GitHub, Email, dll) */
+    .label-kontak {
+      font-weight: bold;
+      color: #333333;
+      width: 70px; /* Lebar tetap agar rata */
+      flex-shrink: 0;
+    }
+
+    /* Link kontak */
+    .link-kontak {
+      color: #4a90e2;
+      text-decoration: none;
+    }
+
+    .link-kontak:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Kontainer utama -->
+  <div class="kontainer">
+
+    <!-- Tombol kembali ke halaman utama -->
+    <a class="tombol-kembali" href="index.html">← Kembali</a>
+
+    <!-- Kartu header berisi foto dan nama -->
+    <div class="kartu-header">
+      <div class="banner-atas"></div>
+      <div class="area-nama">
+
+        <!-- Foto profil — tampil huruf inisial karena pakai div, bukan img -->
+        <div class="foto-profil">R</div>
+
+        <!-- Nama dan jabatan -->
+        <div class="info-nama">
+          <div class="nama-lengkap">RestAndRelax-87</div>
+          <div class="jabatan">Pelajar Web Developer</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bagian: Bio -->
+    <div class="kartu-bagian">
+      <div class="judul-bagian">Tentang Saya</div>
+      <p class="teks-bio">
+        Halo! Saya sedang dalam perjalanan belajar membuat website dari nol.
+        Saya mulai dari HTML, CSS, dan JavaScript — tiga pondasi utama web development.
+        Setiap hari saya mencoba memahami satu konsep baru, sambil langsung
+        mempraktikkannya dalam proyek kecil. Saya percaya cara terbaik belajar coding
+        adalah dengan banyak mencoba dan tidak takut salah.
+      </p>
+    </div>
+
+    <!-- Bagian: Hobi -->
+    <div class="kartu-bagian">
+      <div class="judul-bagian">Hobi</div>
+      <ul class="daftar-item">
+        <!-- Setiap li adalah satu hobi -->
+        <li>Jalan-jalan</li>
+        <li>Membaca</li>
+        <li>Teknologi</li>
+        <li>Belajar hal baru</li>
+        <li>Nonton dokumenter</li>
+      </ul>
+    </div>
+
+    <!-- Bagian: Skill yang sedang dipelajari -->
+    <div class="kartu-bagian">
+      <div class="judul-bagian">Sedang Dipelajari</div>
+      <ul class="daftar-item">
+        <!-- Setiap li adalah satu skill -->
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Git & GitHub</li>
+        <li>VS Code</li>
+      </ul>
+    </div>
+
+    <!-- Bagian: Perjalanan belajar coding -->
+    <div class="kartu-bagian">
+      <div class="judul-bagian">Perjalanan Belajar</div>
+      <ul class="daftar-perjalanan">
+
+        <!-- Setiap li adalah satu pencapaian -->
+        <li>
+          <div class="ikon-perjalanan">1</div>
+          <div class="teks-perjalanan">
+            <strong>Latihan 01 — Contact Form</strong>
+            Membuat form kontak dengan HTML dan CSS dasar.
+          </div>
+        </li>
+
+        <li>
+          <div class="ikon-perjalanan">2</div>
+          <div class="teks-perjalanan">
+            <strong>Latihan 02 — Kalkulator</strong>
+            Membuat kalkulator sederhana menggunakan JavaScript.
+          </div>
+        </li>
+
+        <li>
+          <div class="ikon-perjalanan">3</div>
+          <div class="teks-perjalanan">
+            <strong>Latihan 03 — Profil Diri</strong>
+            Membuat kartu profil yang bisa diedit langsung di browser.
+          </div>
+        </li>
+
+        <li>
+          <div class="ikon-perjalanan">4</div>
+          <div class="teks-perjalanan">
+            <strong>Halaman About — Saat Ini</strong>
+            Belajar Git branching dan Pull Request di GitHub.
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+    <!-- Bagian: Kontak -->
+    <div class="kartu-bagian">
+      <div class="judul-bagian">Kontak</div>
+      <div class="area-kontak">
+
+        <!-- Baris GitHub -->
+        <div class="baris-kontak">
+          <span class="label-kontak">GitHub</span>
+          <a class="link-kontak" href="https://github.com/RestAndRelax-87" target="_blank">
+            github.com/RestAndRelax-87
+          </a>
+        </div>
+
+        <!-- Baris lokasi -->
+        <div class="baris-kontak">
+          <span class="label-kontak">Lokasi</span>
+          <span>Indonesia</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
