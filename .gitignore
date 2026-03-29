@@ -1,0 +1,9 @@
+# File sistem Windows
+Thumbs.db
+desktop.ini
+
+# File sistem Mac
+.DS_Store
+
+# Folder VS Code (pengaturan pribadi, tidak perlu di-upload)
+.vscode/

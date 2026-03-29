@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Meta viewport agar tampilan bagus di HP maupun komputer -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Sederhana</title>
+
+  <style>
+    /* Reset dasar agar tampilan konsisten di semua browser */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Tampilan halaman secara keseluruhan */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      color: #333333;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 20px;
+      min-height: 100vh;
+    }
+
+    /* Kotak kalkulator di tengah */
+    .kotak-kalkulator {
+      background-color: #2c2c2c;
+      border-radius: 12px;
+      padding: 24px;
+      width: 100%;
+      max-width: 320px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Layar kalkulator yang menampilkan angka */
+    .layar {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-size: 36px;
+      text-align: right;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      min-height: 70px;
+      word-break: break-all; /* Angka panjang tidak keluar kotak */
+      letter-spacing: 1px;
+    }
+
+    /* Teks kecil di atas layar untuk menampilkan perhitungan sebelumnya */
+    .layar-riwayat {
+      font-size: 13px;
+      color: #888888;
+      min-height: 18px;
+      margin-bottom: 4px;
+      text-align: right;
+    }
+
+    /* Grid tombol: 4 kolom */
+    .grid-tombol {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    /* Tampilan dasar semua tombol */
+    button {
+      padding: 18px 10px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Tombol angka (0-9) dan titik desimal */
+    .tombol-angka {
+      background-color: #444444;
+      color: #ffffff;
+    }
+
+    .tombol-angka:hover {
+      background-color: #555555;
+    }
+
+    /* Tombol operator (+, -, ×, ÷) */
+    .tombol-operator {
+      background-color: #f0a500;
+      color: #ffffff;
+    }
+
+    .tombol-operator:hover {
+      background-color: #e09400;
+    }
+
+    /* Tombol sama dengan (=) */
+    .tombol-sama-dengan {
+      background-color: #4a90e2;
+      color: #ffffff;
+    }
+
+    .tombol-sama-dengan:hover {
+      background-color: #357abd;
+    }
+
+    /* Tombol hapus (AC dan ⌫) */
+    .tombol-hapus {
+      background-color: #e74c3c;
+      color: #ffffff;
+    }
+
+    .tombol-hapus:hover {
+      background-color: #c0392b;
+    }
+
+    /* Tombol angka nol yang lebih lebar (2 kolom) */
+    .tombol-lebar {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Kotak utama kalkulator -->
+  <div class="kotak-kalkulator">
+
+    <!-- Layar tampilan angka -->
+    <div class="layar">
+      <div class="layar-riwayat" id="layarRiwayat"></div>
+      <div id="layarUtama">0</div>
+    </div>
+
+    <!-- Grid tombol kalkulator -->
+    <div class="grid-tombol">
+
+      <!-- Baris 1: AC, ⌫, %, ÷ -->
+      <button class="tombol-hapus" onclick="bersihkanSemua()">AC</button>
+      <button class="tombol-hapus" onclick="hapusSatuAngka()">⌫</button>
+      <button class="tombol-operator" onclick="tambahkanPersen()">%</button>
+      <button class="tombol-operator" onclick="pilihOperator('/')">÷</button>
+
+      <!-- Baris 2: 7, 8, 9, × -->
+      <button class="tombol-angka" onclick="tambahkanAngka('7')">7</button>
+      <button class="tombol-angka" onclick="tambahkanAngka('8')">8</button>
+      <button class="tombol-angka" onclick="tambahkanAngka('9')">9</button>
+      <button class="tombol-operator" onclick="pilihOperator('*')">×</button>
+
+      <!-- Baris 3: 4, 5, 6, - -->
+      <button class="tombol-angka" onclick="tambahkanAngka('4')">4</button>
+      <button class="tombol-angka" onclick="tambahkanAngka('5')">5</button>
+      <button class="tombol-angka" onclick="tambahkanAngka('6')">6</button>
+      <button class="tombol-operator" onclick="pilihOperator('-')">−</button>
+
+      <!-- Baris 4: 1, 2, 3, + -->
+      <button class="tombol-angka" onclick="tambahkanAngka('1')">1</button>
+      <button class="tombol-angka" onclick="tambahkanAngka('2')">2</button>
+      <button class="tombol-angka" onclick="tambahkanAngka('3')">3</button>
+      <button class="tombol-operator" onclick="pilihOperator('+')">+</button>
+
+      <!-- Baris 5: 0, ., = -->
+      <button class="tombol-angka tombol-lebar" onclick="tambahkanAngka('0')">0</button>
+      <button class="tombol-angka" onclick="tambahkanKoma()">.</button>
+      <button class="tombol-sama-dengan" onclick="hitungHasil()">=</button>
+
+    </div>
+
+  </div>
+
+  <script>
+    // Variabel untuk menyimpan angka pertama yang dimasukkan
+    var angkaPertama = "";
+
+    // Variabel untuk menyimpan angka kedua yang dimasukkan
+    var angkaKedua = "";
+
+    // Variabel untuk menyimpan operator yang dipilih (+, -, *, /)
+    var operatorDipilih = "";
+
+    // Variabel untuk menandai apakah pengguna baru saja memilih operator
+    var baruPilihOperator = false;
+
+    // Fungsi untuk menampilkan angka di layar
+    function tampilkanDiLayar(angka) {
+      document.getElementById("layarUtama").textContent = angka;
+    }
+
+    // Fungsi yang dipanggil saat tombol angka (0-9) ditekan
+    function tambahkanAngka(angka) {
+      var tampilan = document.getElementById("layarUtama").textContent;
+
+      // Kalau baru pilih operator, mulai angka baru dari nol
+      if (baruPilihOperator) {
+        tampilan = "0";
+        baruPilihOperator = false;
+      }
+
+      // Kalau layar masih "0", ganti langsung dengan angka baru
+      if (tampilan === "0") {
+        tampilkanDiLayar(angka);
+      } else {
+        // Kalau sudah ada angka lain, sambung di belakangnya
+        tampilkanDiLayar(tampilan + angka);
+      }
+    }
+
+    // Fungsi untuk mengubah angka di layar menjadi bentuk persen (dibagi 100)
+    function tambahkanPersen() {
+      var tampilan = document.getElementById("layarUtama").textContent;
+
+      // Ubah teks menjadi angka, lalu bagi 100
+      var hasil = parseFloat(tampilan) / 100;
+
+      // Tampilkan hasilnya di layar
+      tampilkanDiLayar(parseFloat(hasil.toFixed(10)).toString());
+    }
+
+    // Fungsi untuk menambahkan tanda koma (desimal)
+    function tambahkanKoma() {
+      var tampilan = document.getElementById("layarUtama").textContent;
+
+      // Jangan tambah koma kalau sudah ada koma
+      if (tampilan.includes(".")) {
+        return;
+      }
+
+      // Tambahkan koma di belakang angka yang sedang tampil
+      tampilkanDiLayar(tampilan + ".");
+    }
+
+    // Fungsi yang dipanggil saat tombol operator (+, -, ×, ÷) ditekan
+    function pilihOperator(operator) {
+      // Simpan angka yang sedang tampil sebagai angka pertama
+      angkaPertama = document.getElementById("layarUtama").textContent;
+
+      // Simpan operator yang dipilih
+      operatorDipilih = operator;
+
+      // Tampilkan riwayat di atas layar
+      var simbolOperator = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+      document.getElementById("layarRiwayat").textContent =
+        angkaPertama + " " + simbolOperator[operator];
+
+      // Tandai bahwa pengguna baru saja memilih operator
+      baruPilihOperator = true;
+    }
+
+    // Fungsi yang dipanggil saat tombol = ditekan
+    function hitungHasil() {
+      // Kalau belum pilih operator, tidak ada yang dihitung
+      if (operatorDipilih === "") {
+        return;
+      }
+
+      // Simpan angka kedua dari layar
+      angkaKedua = document.getElementById("layarUtama").textContent;
+
+      // Ubah teks menjadi angka agar bisa dihitung
+      var bilangan1 = parseFloat(angkaPertama);
+      var bilangan2 = parseFloat(angkaKedua);
+
+      // Hitung berdasarkan operator yang dipilih
+      var hasil = 0;
+
+      if (operatorDipilih === "+") {
+        hasil = bilangan1 + bilangan2;
+      } else if (operatorDipilih === "-") {
+        hasil = bilangan1 - bilangan2;
+      } else if (operatorDipilih === "*") {
+        hasil = bilangan1 * bilangan2;
+      } else if (operatorDipilih === "/") {
+        // Cegah pembagian dengan nol
+        if (bilangan2 === 0) {
+          tampilkanDiLayar("Error");
+          document.getElementById("layarRiwayat").textContent = "Tidak bisa bagi dengan 0";
+          operatorDipilih = "";
+          return;
+        }
+        hasil = bilangan1 / bilangan2;
+      }
+
+      // Tampilkan riwayat perhitungan lengkap di atas layar
+      var simbolOperator = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+      document.getElementById("layarRiwayat").textContent =
+        angkaPertama + " " + simbolOperator[operatorDipilih] + " " + angkaKedua + " =";
+
+      // Tampilkan hasil di layar utama
+      // Jika hasil adalah bilangan bulat, jangan tampilkan desimal
+      if (hasil % 1 === 0) {
+        tampilkanDiLayar(hasil.toString());
+      } else {
+        // Batasi maksimal 10 angka desimal untuk menghindari angka terlalu panjang
+        tampilkanDiLayar(parseFloat(hasil.toFixed(10)).toString());
+      }
+
+      // Reset operator agar perhitungan berikutnya dimulai dari awal
+      operatorDipilih = "";
+      baruPilihOperator = true;
+    }
+
+    // Fungsi untuk menghapus semua (tombol AC)
+    function bersihkanSemua() {
+      angkaPertama = "";
+      angkaKedua = "";
+      operatorDipilih = "";
+      baruPilihOperator = false;
+
+      // Reset layar ke angka 0
+      tampilkanDiLayar("0");
+      document.getElementById("layarRiwayat").textContent = "";
+    }
+
+    // Fungsi untuk menghapus satu angka terakhir (tombol ⌫)
+    function hapusSatuAngka() {
+      var tampilan = document.getElementById("layarUtama").textContent;
+
+      // Kalau layar cuma 1 karakter atau menampilkan Error, reset ke 0
+      if (tampilan.length <= 1 || tampilan === "Error") {
+        tampilkanDiLayar("0");
+      } else {
+        // Hapus karakter terakhir
+        tampilkanDiLayar(tampilan.slice(0, -1));
+      }
+    }
+  </script>
+
+</body>
+</html>

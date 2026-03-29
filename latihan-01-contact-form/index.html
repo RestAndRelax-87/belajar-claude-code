@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Meta viewport agar tampilan bagus di HP maupun komputer -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hubungi Kami</title>
+
+  <style>
+    /* Reset dasar agar tampilan konsisten di semua browser */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Tampilan halaman secara keseluruhan */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333333;
+      padding: 40px 20px;
+    }
+
+    /* Kotak utama di tengah halaman */
+    .kotak-form {
+      background-color: #ffffff;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 32px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Judul halaman */
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: #222222;
+    }
+
+    /* Teks kecil di bawah judul */
+    .subjudul {
+      font-size: 14px;
+      color: #666666;
+      margin-bottom: 24px;
+    }
+
+    /* Setiap kelompok label + input */
+    .kelompok-input {
+      margin-bottom: 20px;
+    }
+
+    /* Label di atas input */
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #444444;
+    }
+
+    /* Kotak isian teks */
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-family: Arial, sans-serif;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      color: #333333;
+      background-color: #fafafa;
+    }
+
+    /* Efek saat input sedang diklik/diketik */
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #4a90e2;
+      background-color: #ffffff;
+    }
+
+    /* Kotak teks panjang untuk pesan */
+    textarea {
+      height: 120px;
+      resize: vertical; /* Pengguna bisa memperbesar kotak ke bawah */
+    }
+
+    /* Tombol kirim */
+    .tombol-kirim {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #4a90e2;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Efek saat tombol diarahkan mouse */
+    .tombol-kirim:hover {
+      background-color: #357abd;
+    }
+
+    /* Kotak pesan sukses — disembunyikan dulu */
+    .pesan-sukses {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      background-color: #e6f4ea;
+      border: 1px solid #a8d5b0;
+      border-radius: 4px;
+      color: #2d6a4f;
+      font-size: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Kotak utama yang berisi form -->
+  <div class="kotak-form">
+
+    <!-- Judul halaman -->
+    <h1>Hubungi Kami</h1>
+    <p class="subjudul">Isi form di bawah ini, kami akan segera membalas.</p>
+
+    <!-- Form kontak -->
+    <form id="formKontak">
+
+      <!-- Input nama -->
+      <div class="kelompok-input">
+        <label for="inputNama">Nama Lengkap</label>
+        <input
+          type="text"
+          id="inputNama"
+          placeholder="Contoh: Budi Santoso"
+        />
+      </div>
+
+      <!-- Input nomor telepon -->
+      <div class="kelompok-input">
+        <label for="inputTelepon">Nomor Telepon</label>
+        <input
+          type="tel"
+          id="inputTelepon"
+          placeholder="Contoh: 08123456789"
+        />
+      </div>
+
+      <!-- Input email -->
+      <div class="kelompok-input">
+        <label for="inputEmail">Alamat Email</label>
+        <input
+          type="email"
+          id="inputEmail"
+          placeholder="Contoh: budi@email.com"
+        />
+      </div>
+
+      <!-- Input pesan -->
+      <div class="kelompok-input">
+        <label for="inputPesan">Pesan</label>
+        <textarea
+          id="inputPesan"
+          placeholder="Tulis pesanmu di sini..."
+        ></textarea>
+      </div>
+
+      <!-- Tombol kirim -->
+      <button type="button" class="tombol-kirim" onclick="kirimForm()">
+        Kirim Pesan
+      </button>
+
+    </form>
+
+    <!-- Pesan sukses — muncul setelah form dikirim -->
+    <div class="pesan-sukses" id="pesanSukses">
+      Terima kasih! Pesan kamu sudah kami terima.
+    </div>
+
+  </div>
+
+  <script>
+    // Fungsi ini dijalankan saat tombol "Kirim Pesan" diklik
+    function kirimForm() {
+
+      // Ambil nilai dari setiap kotak isian
+      var nama     = document.getElementById("inputNama").value;
+      var telepon  = document.getElementById("inputTelepon").value;
+      var email    = document.getElementById("inputEmail").value;
+      var pesan    = document.getElementById("inputPesan").value;
+
+      // Cek apakah semua kotak sudah diisi
+      if (nama === "" || telepon === "" || email === "" || pesan === "") {
+        // Kalau ada yang kosong, tampilkan peringatan
+        alert("Mohon isi semua kolom terlebih dahulu.");
+        return; // Hentikan fungsi, jangan lanjut
+      }
+
+      // Sembunyikan form setelah berhasil dikirim
+      document.getElementById("formKontak").style.display = "none";
+
+      // Tampilkan kotak pesan sukses
+      document.getElementById("pesanSukses").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

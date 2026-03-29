@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Meta viewport agar tampilan bagus di HP maupun komputer -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Diri</title>
+
+  <style>
+    /* Reset dasar agar tampilan konsisten di semua browser */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Tampilan halaman secara keseluruhan */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #333333;
+      padding: 40px 20px;
+    }
+
+    /* Kartu profil di tengah halaman */
+    .kartu-profil {
+      background-color: #ffffff;
+      max-width: 480px;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden; /* Agar gambar header tidak keluar dari kartu */
+    }
+
+    /* Banner warna di bagian atas kartu */
+    .banner-atas {
+      background-color: #4a90e2;
+      height: 100px;
+    }
+
+    /* Area konten bawah banner */
+    .konten-profil {
+      padding: 0 28px 28px 28px;
+    }
+
+    /* Foto profil bulat */
+    .foto-profil {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%; /* Membuat gambar jadi bulat */
+      border: 4px solid #ffffff;
+      object-fit: cover; /* Gambar tidak gepeng */
+      margin-top: -50px; /* Naik ke atas menutupi banner */
+      display: block;
+      background-color: #cccccc; /* Warna abu kalau foto belum ada */
+    }
+
+    /* Teks inisial di dalam foto (tampil kalau foto tidak ada) */
+    .foto-inisial {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      margin-top: -50px;
+      background-color: #4a90e2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    /* Nama lengkap */
+    .nama-lengkap {
+      font-size: 22px;
+      font-weight: bold;
+      color: #222222;
+      margin-top: 14px;
+    }
+
+    /* Jabatan atau profesi */
+    .jabatan {
+      font-size: 14px;
+      color: #4a90e2;
+      margin-top: 4px;
+      font-weight: bold;
+    }
+
+    /* Garis pemisah */
+    .garis-pemisah {
+      border: none;
+      border-top: 1px solid #eeeeee;
+      margin: 20px 0;
+    }
+
+    /* Bio atau deskripsi singkat */
+    .bio {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #555555;
+    }
+
+    /* Area ikon media sosial */
+    .area-sosial {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Setiap tombol media sosial */
+    .tombol-sosial {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: bold;
+      border: 2px solid #4a90e2;
+      border-radius: 20px;
+      background-color: #ffffff;
+      color: #4a90e2;
+      cursor: pointer;
+      text-decoration: none; /* Hapus garis bawah dari link */
+      display: inline-block;
+    }
+
+    .tombol-sosial:hover {
+      background-color: #4a90e2;
+      color: #ffffff;
+    }
+
+    /* Area statistik (postingan, pengikut, mengikuti) */
+    .area-statistik {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #eeeeee;
+      text-align: center;
+    }
+
+    /* Setiap angka statistik */
+    .angka-statistik {
+      font-size: 20px;
+      font-weight: bold;
+      color: #222222;
+    }
+
+    /* Label di bawah angka statistik */
+    .label-statistik {
+      font-size: 12px;
+      color: #888888;
+      margin-top: 4px;
+    }
+
+    /* Tombol edit profil */
+    .tombol-edit {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      background-color: #4a90e2;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tombol-edit:hover {
+      background-color: #357abd;
+    }
+
+    /* Panel edit profil — disembunyikan dulu */
+    .panel-edit {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      border: 1px solid #eeeeee;
+    }
+
+    /* Judul panel edit */
+    .panel-edit h3 {
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: #333333;
+    }
+
+    /* Input di dalam panel edit */
+    .panel-edit input,
+    .panel-edit textarea {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      color: #333333;
+    }
+
+    .panel-edit textarea {
+      height: 80px;
+      resize: vertical;
+    }
+
+    /* Tombol simpan di panel edit */
+    .tombol-simpan {
+      padding: 8px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      background-color: #2ecc71;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .tombol-simpan:hover {
+      background-color: #27ae60;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Kartu profil utama -->
+  <div class="kartu-profil">
+
+    <!-- Banner warna di bagian atas -->
+    <div class="banner-atas"></div>
+
+    <!-- Konten profil -->
+    <div class="konten-profil">
+
+      <!-- Foto profil bus elektrik -->
+      <img class="foto-profil" id="fotoProfil" src="Bus Elektrik.jpg" alt="Bus Elektrik" />
+
+      <!-- Nama dan jabatan -->
+      <div class="nama-lengkap" id="tampilNama">Nama Kamu</div>
+      <div class="jabatan" id="tampilJabatan">Pelajar Web Developer</div>
+
+      <!-- Garis pemisah -->
+      <hr class="garis-pemisah" />
+
+      <!-- Bio singkat -->
+      <p class="bio" id="tampilBio">
+        Halo! Aku sedang belajar membuat website. Suka eksplorasi teknologi baru dan senang berbagi ilmu dengan sesama pemula. Masih terus berkembang, satu langkah setiap harinya.
+      </p>
+
+      <!-- Tombol media sosial -->
+      <div class="area-sosial">
+        <a class="tombol-sosial" href="#">Twitter</a>
+        <a class="tombol-sosial" href="#">Instagram</a>
+        <a class="tombol-sosial" href="#">GitHub</a>
+      </div>
+
+      <!-- Statistik profil -->
+      <div class="area-statistik">
+        <div>
+          <div class="angka-statistik">12</div>
+          <div class="label-statistik">Proyek</div>
+        </div>
+        <div>
+          <div class="angka-statistik">248</div>
+          <div class="label-statistik">Pengikut</div>
+        </div>
+        <div>
+          <div class="angka-statistik">91</div>
+          <div class="label-statistik">Mengikuti</div>
+        </div>
+      </div>
+
+      <!-- Tombol untuk membuka panel edit -->
+      <button class="tombol-edit" onclick="togglePanelEdit()">Edit Profil</button>
+
+      <!-- Panel edit profil -->
+      <div class="panel-edit" id="panelEdit">
+        <h3>Edit Profil</h3>
+
+        <!-- Input nama -->
+        <input type="text" id="inputNama" placeholder="Nama lengkap kamu" />
+
+        <!-- Input jabatan -->
+        <input type="text" id="inputJabatan" placeholder="Jabatan atau profesi" />
+
+        <!-- Input bio -->
+        <textarea id="inputBio" placeholder="Ceritakan sedikit tentang dirimu..."></textarea>
+
+        <!-- Tombol simpan perubahan -->
+        <button class="tombol-simpan" onclick="simpanProfil()">Simpan</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Fungsi untuk menampilkan atau menyembunyikan panel edit
+    function togglePanelEdit() {
+      var panel = document.getElementById("panelEdit");
+
+      // Kalau panel sedang tersembunyi, tampilkan — dan sebaliknya
+      if (panel.style.display === "none" || panel.style.display === "") {
+        panel.style.display = "block";
+
+        // Isi input dengan nilai yang sedang tampil di profil
+        document.getElementById("inputNama").value =
+          document.getElementById("tampilNama").textContent;
+        document.getElementById("inputJabatan").value =
+          document.getElementById("tampilJabatan").textContent;
+        document.getElementById("inputBio").value =
+          document.getElementById("tampilBio").textContent.trim();
+      } else {
+        // Sembunyikan panel
+        panel.style.display = "none";
+      }
+    }
+
+    // Fungsi untuk menyimpan perubahan profil
+    function simpanProfil() {
+      // Ambil nilai dari setiap input
+      var namaBaru    = document.getElementById("inputNama").value;
+      var jabatanBaru = document.getElementById("inputJabatan").value;
+      var bioBaru     = document.getElementById("inputBio").value;
+
+      // Cek apakah nama tidak kosong
+      if (namaBaru.trim() === "") {
+        alert("Nama tidak boleh kosong.");
+        return;
+      }
+
+      // Perbarui tampilan nama di kartu profil
+      document.getElementById("tampilNama").textContent = namaBaru;
+
+      // Perbarui tampilan jabatan
+      document.getElementById("tampilJabatan").textContent = jabatanBaru;
+
+      // Perbarui tampilan bio
+      document.getElementById("tampilBio").textContent = bioBaru;
+
+      // Foto profil tidak berubah saat edit nama
+
+      // Sembunyikan panel setelah menyimpan
+      document.getElementById("panelEdit").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
